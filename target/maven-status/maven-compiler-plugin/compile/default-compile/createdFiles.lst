@@ -1,0 +1,10 @@
+com\fitlife\notification\entity\Notificacion.class
+com\fitlife\notification\service\NotificacionService.class
+com\fitlife\notification\dto\NotificacionRequest.class
+com\fitlife\notification\dto\NotificacionResponse.class
+com\fitlife\notification\NotificationManagementApplication.class
+com\fitlife\notification\repository\NotificacionRepository.class
+com\fitlife\notification\service\EmailService.class
+com\fitlife\notification\dto\ReservaNotificationEvent.class
+com\fitlife\notification\config\RabbitMQConfig.class
+com\fitlife\notification\controller\NotificacionController.class

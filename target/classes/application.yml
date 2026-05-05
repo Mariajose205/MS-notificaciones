@@ -1,0 +1,79 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: notification-management
+  
+  datasource:
+    url: jdbc:h2:mem:fitlife_notifications
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+    
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+    
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    
+  mail:
+    host: localhost
+    port: 25
+    username: 
+    password: 
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+        debug: true
+
+logging:
+  level:
+    com.fitlife.notification: DEBUG
+    org.springframework.amqp: DEBUG
+    org.springframework.mail: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+# RabbitMQ queue names
+rabbitmq:
+  queues:
+    notification: notification.queue
+    reservation-notification: reservation.notification.queue
+    payment-notification: payment.notification.queue
+  exchanges:
+    notification: notification.exchange
+    reservation: reservation.exchange
+    payment: payment.exchange
+  routing-keys:
+    notification-created: notification.created
+    reservation-completed: reservation.completed
+    payment-completed: payment.completed

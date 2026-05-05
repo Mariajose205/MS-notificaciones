@@ -1,0 +1,10 @@
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\entity\Notificacion.java
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\dto\NotificacionRequest.java
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\dto\NotificacionResponse.java
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\NotificationManagementApplication.java
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\service\EmailService.java
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\repository\NotificacionRepository.java
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\service\NotificacionService.java
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\dto\ReservaNotificationEvent.java
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\controller\NotificacionController.java
+C:\Users\mjcr2\OneDrive\Desktop\Backend Fitlife\notification-management\src\main\java\com\fitlife\notification\config\RabbitMQConfig.java
