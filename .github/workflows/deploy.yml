@@ -45,8 +45,6 @@ jobs:
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/fitlife-notificaciones:latest
             ${{ secrets.DOCKER_USERNAME }}/fitlife-notificaciones:${{ github.sha }}
-          cache-from: type=registry,ref=${{ secrets.DOCKER_USERNAME }}/fitlife-notificaciones:buildcache
-          cache-to: type=registry,ref=${{ secrets.DOCKER_USERNAME }}/fitlife-notificaciones:buildcache,mode=max
 
   deploy:
     needs: build
