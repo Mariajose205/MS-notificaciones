@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  mysql-notificaciones:
+    image: mysql:8.0
+    container_name: mysql-notificaciones
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fitlife_notificaciones_db
+    ports:
+      - "3309:3306"
+    networks:
+      - fitlife-network
+    volumes:
+      - mysql-notificaciones-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    networks:
+      - fitlife-network
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
+  ms-notificaciones:
+    build: .
+    container_name: ms-notificaciones
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-notificaciones:3306/fitlife_notificaciones_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - SPRING_RABBITMQ_HOST=rabbitmq
+      - SPRING_RABBITMQ_PORT=5672
+      - SPRING_RABBITMQ_USERNAME=guest
+      - SPRING_RABBITMQ_PASSWORD=guest
+    networks:
+      - fitlife-network
+    depends_on:
+      mysql-notificaciones:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
+    restart: always
+
+networks:
+  fitlife-network:
+    driver: bridge
+
+volumes:
+  mysql-notificaciones-data:
+  rabbitmq-data:
